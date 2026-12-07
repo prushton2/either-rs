@@ -17,9 +17,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: either-rs
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -36,8 +33,6 @@ jobs:
         run: echo '<meta http-equiv="refresh" content="0; url=either/index.html">' > target/doc/index.html
 
       - uses: actions/upload-pages-artifact@v3
-        with:
-          path: either-rs/target/doc
 
   deploy:
     needs: build
