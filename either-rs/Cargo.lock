@@ -4,6 +4,13 @@ version = 4
 
 [[package]]
 name = "either-rs"
+version = "1.0.0"
+dependencies = [
+ "either-rs-proc-macros",
+]
+
+[[package]]
+name = "either-rs-proc-macros"
 version = "0.1.0"
 dependencies = [
  "quote",

@@ -1,0 +1,64 @@
+#[allow(unused_imports)]
+use crate::{gen_either, use_either};
+
+#[test]
+fn add_i64_i32() {
+    
+    #[gen_either(T, i32, i64)]
+    fn sum(a: T, b: T) -> T {
+        a + b
+    }
+
+    assert_eq!(use_either!(sum, i32, (32_769, 32_769)), 65538);
+    assert_eq!(use_either!(sum, i64, (2_147_483_647, 32_769)), 2147516416);
+}
+
+#[test]
+fn append_to_vec() {
+
+    #[gen_either(T, f64, i64)]
+    fn append(v: &mut Vec<T>, e: T) {
+        v.push(e);
+    }
+
+    let mut v_f64: Vec<f64> = vec![0.01, 1.23];
+    use_either!(append, f64, (&mut v_f64, 6.7));
+
+    assert_eq!(v_f64.len(), 3);
+
+
+    let mut v_i64: Vec<i64> = vec![68, 42, 33];
+    use_either!(append, i64, (&mut v_i64, 32));
+
+    assert_eq!(v_i64.len(), 4);
+}
+
+#[test]
+fn str() {
+
+    #[gen_either(T, &str)]
+    fn is_long(e: T) -> bool {
+        e.len() >= 10
+    }
+
+    assert_eq!(use_either!(is_long, &str, ("short")), false);
+}
+
+#[test]
+fn complex_type() {
+
+    #[gen_either(T, Vec<i32>, Vec<i64>)]
+    fn extend(v: &mut T, e: T) {
+        v.extend(e);
+    }
+
+    let mut v_i32: Vec<i32> = vec![12, 23];
+    use_either!(extend, Vec<i32>, (&mut v_i32, vec![222]));
+
+    assert_eq!(v_i32.len(), 3);
+    
+    let mut v_i64: Vec<i64> = vec![12, 23, 2_147_483_999];
+    use_either!(extend, Vec<i64>, (&mut v_i64, vec![222]));
+    
+    assert_eq!(v_i64.len(), 4);
+}
