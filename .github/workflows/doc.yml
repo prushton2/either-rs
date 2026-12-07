@@ -37,14 +37,11 @@ jobs:
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: target/doc
+          path: either-rs/target/doc
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: either-rs
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
