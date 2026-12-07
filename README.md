@@ -2,12 +2,12 @@
 
 A rust macro allowing you to let a function take in multiple types. Read the documentation [here](https://prushton2.github.io/either-rs)
 
-## Import
+# Import
 ```toml
-either = { git = "https://github.com/prushton2/either-rs", package = "either-rs"}
+either = { git = "https://github.com/prushton2/either-rs", package = "either" }
 ```
 
-## Demo
+# Demo
 `either` comes with two macros: [gen_either] and [use_either]. An example of a function that uses both is below.
 
 ```
@@ -66,3 +66,21 @@ fn main() {
 }
 
 ```
+
+You can also stack multiple [gen_either]s on one function. For [use_either], specify the types in the same order you specified them in [gen_either], and separate them with a space.
+```
+use either::{gen_either, use_either};
+
+#[gen_either(T, i32, i64)]
+#[gen_either(U, i8, u8)]
+fn double_add(a: T, b: T, c: U, d: U) -> (T, U) {
+    (a+b, c+d)
+}
+
+assert_eq!(use_either!(double_add, i32 u8, (255, 255, 100, 100)), (510, 200));
+```
+
+# Limitations
+
+## Lifetimes
+Lifetimes are not supported. The main hurdle is adding the lifetime declaration to the function signature conditionally, which is a lot of work for a project I spent a day working on

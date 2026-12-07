@@ -32,3 +32,13 @@ fn complex_type() {
         v.extend(e);
     }
 }
+
+
+#[test]
+fn stack_types() {
+    #[gen_either(T, i32, i64)]
+    #[gen_either(U, i8, u8)]
+    fn double_add(a: T, b: T, c: U, d: U) -> (T, U) {
+        (a+b, c+d)
+    }
+}
