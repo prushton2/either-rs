@@ -43,3 +43,5 @@ jobs:
       uses: Swatinem/rust-cache@v2
 
     - run: cargo check
+
+    - run: ${{ matrix.cmd }}
