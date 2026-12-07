@@ -8,7 +8,8 @@ either = { git = "https://github.com/prushton2/either-rs", package = "either" }
 ```
 
 # Demo
-`either` comes with two macros: [gen_either] and [use_either]. An example of a function that uses both is below.
+`either` comes with two macros: [gen_either] and [use_either].
+An example of a function that uses both is below.
 
 ```
 use either::{gen_either, use_either};
