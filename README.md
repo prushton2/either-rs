@@ -45,4 +45,4 @@ fn is_long(e: T) -> bool {
 assert_eq!(is_longampersand_str("Short"), false);
 ```
 
-I dont recommend going beyond primitives for this crate, however i cannot stop you.
+I dont recommend going beyond primitives for this crate, however I cannot stop you.
