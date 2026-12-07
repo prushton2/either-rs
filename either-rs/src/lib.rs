@@ -104,5 +104,4 @@ pub use either_proc_macro::gen_either;
 ///     assert!(set.contains(&42));
 /// }
 /// ```
-/// You can read about [gen_either] aswell
 pub use either_proc_macro::use_either;
