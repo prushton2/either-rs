@@ -41,3 +41,12 @@ fn stack_types() {
         (a + b, c + d)
     }
 }
+
+#[test]
+fn stack_into_types() {
+    #[gen_either(T, i32, i64)]
+    #[gen_either(U, Vec<T>, [T])]
+    fn add_to_first(collection: &mut U, element: T) {
+        collection[0] += element;
+    }
+}

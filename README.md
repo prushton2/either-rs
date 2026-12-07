@@ -50,8 +50,9 @@ fn is_long(e: T) -> bool {
 assert_eq!(use_either!(is_long, &str, ("Short")), false);
 ```
 
+# Advanced Usage
+## Complex Types and Custom Names
 The crate also supports complex types like Vectors, any number of candidates, and using another symbol than T
-
 ```
 use either::{gen_either, use_either};
 
@@ -67,7 +68,7 @@ fn main() {
 }
 
 ```
-
+## Stacking
 You can also stack multiple [gen_either]s on one function. For [use_either], specify the types in the same order you specified them in [gen_either], and separate them with a space.
 ```
 use either::{gen_either, use_either};
@@ -79,6 +80,30 @@ fn double_add(a: T, b: T, c: U, d: U) -> (T, U) {
 }
 
 assert_eq!(use_either!(double_add, i32 u8, (255, 255, 100, 100)), (510, 200));
+```
+## Nesting
+If you really want, you can nest a [gen_either] inside another [gen_either]
+```
+use either::{gen_either, use_either};
+
+#[gen_either(T, i32, i64)]
+#[gen_either(U, Vec<T>, [T])]
+fn add_to_first(collection: &mut U, element: T) {
+    collection[0] += element;
+}
+
+fn main() {
+    let mut vec: Vec<i32> = vec![12, 24];
+    let mut arr: [i64; 2] = [48, 64];
+
+    use_either!(add_to_first, i32 Vec<i32>, (&mut vec, 7));
+    use_either!(add_to_first, i64 [i64], (&mut arr, 2));
+
+    assert_eq!(vec[0], 19);
+    assert_eq!(vec[1], 24);
+    assert_eq!(arr[0], 50);
+    assert_eq!(arr[1], 64);
+}
 ```
 
 # Limitations

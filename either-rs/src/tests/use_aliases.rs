@@ -71,3 +71,23 @@ fn stack_types() {
         (510, 200)
     );
 }
+
+#[test]
+fn stack_into_types() {
+    #[gen_either(T, i32, i64)]
+    #[gen_either(U, Vec<T>, [T])]
+    fn add_to_first(collection: &mut U, element: T) {
+        collection[0] += element;
+    }
+
+    let mut vec: Vec<i32> = vec![12, 24];
+    let mut arr: [i64; 2] = [48, 64];
+
+    use_either!(add_to_first, i32 Vec<i32>, (&mut vec, 7));
+    use_either!(add_to_first, i64[i64], (&mut arr, 2));
+
+    assert_eq!(vec[0], 19);
+    assert_eq!(vec[1], 24);
+    assert_eq!(arr[0], 50);
+    assert_eq!(arr[1], 64);
+}
