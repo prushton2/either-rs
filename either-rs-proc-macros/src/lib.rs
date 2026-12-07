@@ -25,8 +25,6 @@ pub fn gen_either(attr: TokenStream, item: TokenStream) -> TokenStream {
         .map(|e| e.into_iter().collect::<TokenStream>())
         .collect::<Vec<TokenStream>>();
 
-    // println!("{:?}", attributes);
-
     let replace_symbol = attributes[0].to_string();
     let candidates = &attributes[1..];
     let mut functions: Vec<TokenStream> = vec![];
@@ -95,6 +93,7 @@ fn sanitize_type(name: &str) -> String {
         .replace("<", "lt_")
         .replace(">", "gt_")
         .replace("+", "plus_")
+        .replace("-", "minus_")
         .replace(":", "colon_")
         .replace(" ", "")
 }

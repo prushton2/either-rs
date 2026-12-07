@@ -1,0 +1,3 @@
+[workspace]
+members = ["either-rs", "either-rs-proc-macros"]
+resolver = "3"

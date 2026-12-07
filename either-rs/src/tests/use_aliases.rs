@@ -57,3 +57,17 @@ fn complex_type() {
 
     assert_eq!(v_i64.len(), 4);
 }
+
+#[test]
+fn stack_types() {
+    #[gen_either(T, i32, i64)]
+    #[gen_either(U, i8, u8)]
+    fn double_add(a: T, b: T, c: U, d: U) -> (T, U) {
+        (a + b, c + d)
+    }
+
+    assert_eq!(
+        use_either!(double_add, i32 u8, (255, 255, 100, 100)),
+        (510, 200)
+    );
+}
