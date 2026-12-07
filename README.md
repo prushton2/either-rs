@@ -4,7 +4,9 @@ A rust macro allowing you to let a function take in multiple types
 
 
 ## Import
-`either = { git = "https://github.com/prushton2/either-rs", package = "either-rs"}`
+```toml
+either = { git = "https://github.com/prushton2/either-rs", package = "either-rs"}
+```
 
 ## Demo
 
