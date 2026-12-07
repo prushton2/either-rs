@@ -6,7 +6,7 @@ mod tests;
 /// ```
 /// use either::gen_either;
 /// use std::collections::HashSet;
-/// 
+///
 /// #[gen_either(T, i64, i32, i16, i8)]
 /// fn insert_abs_val_into_hashset(set: &mut HashSet<T>, elements: &Vec<T>) {
 ///     for element in elements {
@@ -17,7 +17,7 @@ mod tests;
 /// The first argument dictates symbol in the function to replace, and all following arguments are candidates to replace the first symbol. This macro expands to create identical functions for each type, below is an expanded example of the above function
 /// ```
 /// use std::collections::HashSet;
-/// 
+///
 /// fn insert_abs_val_into_hashseti64(set: &mut HashSet<i64>, elements: &Vec<i64>) {
 ///     for element in elements {
 ///         set.insert(element.abs());
@@ -47,20 +47,20 @@ pub use either_proc_macro::gen_either;
 /// ```
 /// use either::{gen_either, use_either};
 /// use std::collections::HashSet;
-/// 
+///
 /// #[gen_either(T, i64, i32, i16, i8)]
 /// fn insert_abs_val_into_hashset(set: &mut HashSet<T>, elements: &Vec<T>) {
 ///     for element in elements {
 ///         set.insert(element.abs());
 ///     }
 /// }
-/// 
+///
 /// fn main() {
 ///     let mut set: HashSet<i32> = [].into();
 ///     let values: Vec<i32> = vec![-32, 22, 58, -42];
-/// 
+///
 ///     use_either!(insert_abs_val_into_hashset, i32, (&mut set, &values));
-/// 
+///
 ///     assert!(set.contains(&32));
 ///     assert!(set.contains(&22));
 ///     assert!(set.contains(&58));
@@ -70,7 +70,7 @@ pub use either_proc_macro::gen_either;
 /// use_either requires the function name as defined by you, the type you wish to use, and the parameters for the function call. Functions without parameters still require a `()` in the third argument. For reference, the macros expand to
 /// ```
 /// use std::collections::HashSet;
-/// 
+///
 /// fn insert_abs_val_into_hashseti64(set: &mut HashSet<i64>, elements: &Vec<i64>) {
 ///     for element in elements {
 ///         set.insert(element.abs());
@@ -91,13 +91,13 @@ pub use either_proc_macro::gen_either;
 ///         set.insert(element.abs());
 ///     }
 /// }
-/// 
+///
 /// fn main() {
 ///     let mut set: HashSet<i32> = [].into();
 ///     let values: Vec<i32> = vec![-32, 22, 58, -42];
-/// 
+///
 ///     insert_abs_val_into_hashseti32(&mut set, &values);
-/// 
+///
 ///     assert!(set.contains(&32));
 ///     assert!(set.contains(&22));
 ///     assert!(set.contains(&58));
