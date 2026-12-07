@@ -5,3 +5,4 @@ edition = "2024"
 
 [dependencies]
 either = { path = "../either-rs", package = "either-rs"}
+# either = { git = "https://github.com/prushton2/either-rs", package = "either-rs"}
