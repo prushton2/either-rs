@@ -93,6 +93,7 @@ fn sanitize_type(name: &str) -> String {
         .replace("<", "lt_")
         .replace(">", "gt_")
         .replace("+", "plus_")
+        .replace("-", "minus_")
         .replace(":", "colon_")
         .replace(" ", "")
 }
