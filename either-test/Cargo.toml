@@ -1,0 +1,7 @@
+[package]
+name = "either-test"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+either = { path = "../either-rs", package = "either-rs"}
