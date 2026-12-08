@@ -50,3 +50,15 @@ fn stack_into_types() {
         collection[0] += element;
     }
 }
+
+#[test]
+fn lifetimes() {
+    #[gen_either(T, &'a String, &'b str)]
+    fn return_longest(a: T, b: T) -> T {
+        if a.len() > b.len() {
+            a
+        } else {
+            b
+        }
+    }
+}
