@@ -37,17 +37,30 @@ assert_eq!(sumi32(32_769, 32_769), 65538);
 assert_eq!(sumi64(2_147_483_647, 32_769), 2147516416);
 ```
 
-This can also be done with references, although lifetimes are not supported.
+This can also be done with references and lifetimes
 
 ```
 use either::{gen_either, use_either};
 
-#[gen_either(T, &str)]
-fn is_long(e: T) -> bool {
-    e.len() >= 10
+#[gen_either(T, &'a String, &'static str)]
+fn return_longest(a: T, b: T) -> T {
+    if a.len() > b.len() {
+        a
+    } else {
+        b
+    }
 }
 
-assert_eq!(use_either!(is_long, &str, ("Short")), false);
+fn main() {
+    let long_str = "We are going to live forever!";
+    let short_str = "I didn't say that!";
+
+    let long = String::from(long_str);
+    let short = String::from(short_str);
+
+    assert!(use_either!(return_longest, &'a String, (&short, &long)) == &long);
+    assert!(use_either!(return_longest, &'static str, (short_str, long_str)) == long_str);
+}
 ```
 
 # Advanced Usage
@@ -105,8 +118,3 @@ fn main() {
     assert_eq!(arr[1], 64);
 }
 ```
-
-# Limitations
-
-## Lifetimes
-Lifetimes are not supported. The main hurdle is adding the lifetime declaration to the function signature conditionally, which is a lot of work for a project I spent a day working on

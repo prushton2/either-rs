@@ -91,3 +91,30 @@ fn stack_into_types() {
     assert_eq!(arr[0], 50);
     assert_eq!(arr[1], 64);
 }
+
+#[test]
+fn lifetimes() {
+    #[gen_either(T, &'a String, &'static str)]
+    fn return_longest(a: T, b: T) -> T {
+        if a.len() > b.len() { a } else { b }
+    }
+
+    let long_str = "We are going to live forever!";
+    let short_str = "I didn't say that!";
+
+    let long = String::from(long_str);
+    let short = String::from(short_str);
+
+    assert!(use_either!(return_longest, &'a String, (&short, &long)) == &long);
+    assert!(use_either!(return_longest, &'static str, (short_str, long_str)) == long_str);
+}
+
+#[test]
+fn colliding_lifetimes() {
+    // Look man coming up with examples that are actually used is hard okay
+    #[gen_either(T, &'a String, &'static str)]
+    fn append<'a>(a: &'a mut String, b: T) -> T {
+        a.push(b.chars().next().unwrap_or(' '));
+        b
+    }
+}
