@@ -96,13 +96,9 @@ fn stack_into_types() {
 fn lifetimes() {
     #[gen_either(T, &'a String, &'static str)]
     fn return_longest(a: T, b: T) -> T {
-        if a.len() > b.len() {
-            a
-        } else {
-            b
-        }
+        if a.len() > b.len() { a } else { b }
     }
-    
+
     let long_str = "We are going to live forever!";
     let short_str = "I didn't say that!";
 
