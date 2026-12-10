@@ -33,7 +33,6 @@ pub fn gen_either(attr: TokenStream, stream: TokenStream) -> TokenStream {
     let mut functions: Vec<TokenStream> = vec![];
 
     for candidate in candidates {
-        println!("Candidate: {}", candidate.to_string());
         let sanitized_candidate = sanitize_type(&candidate.to_string());
 
         let lifetimes = get_lifetimes(candidate.clone());
