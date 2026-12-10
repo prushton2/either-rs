@@ -280,6 +280,7 @@ fn extend_fn_name(stream: TokenStream, extension: &str) -> TokenStream {
 // Sanitize type must satisfy sanitize_type(a) + sanitize_type(b) = sanitize_type(a + b) where + is appending strings
 fn sanitize_type(name: &str) -> String {
     String::from(name)
+        .to_ascii_lowercase()
         .replace("&", "_00")
         .replace("'", "_01")
         .replace("<", "_02")
