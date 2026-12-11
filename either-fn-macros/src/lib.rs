@@ -5,6 +5,9 @@ use quote::quote;
 
 #[proc_macro_attribute]
 pub fn gen_either(attr: TokenStream, stream: TokenStream) -> TokenStream {
+
+
+    
     let mut attributes: Vec<Vec<TokenTree>> = vec![];
 
     let mut slice_index = 0;

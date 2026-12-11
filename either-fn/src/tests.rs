@@ -118,3 +118,36 @@ fn colliding_lifetimes() {
         b
     }
 }
+
+/// Old versions of this library dont differentiate between T as a type or a valid identifier. This test prevents that.
+#[test]
+#[allow(non_snake_case)]
+fn variable_name_collision() {
+    use std::num::Wrapping;
+
+    #[gen_either(T, Wrapping<i32>, Wrapping<i64>)]
+    fn sum(a: T, b: T) -> T {
+        let T = a + b;
+        T
+    }
+
+    assert_eq!(
+        use_either!(sum, Wrapping<i32>, (Wrapping(i32::MAX), Wrapping(1))),
+        Wrapping(i32::MIN)
+    );
+    assert_eq!(
+        use_either!(sum, Wrapping<i64>, (Wrapping(2), Wrapping(3))),
+        Wrapping(5)
+    );
+}
+
+#[test]
+/// Old versions of this library lowercase the entire function signature, turning I32 into i32. This test looks for that and throws a compile time error.
+fn lowercase_collision() {
+    type I32 = i64;
+
+    #[gen_either(T, i32, I32)]
+    fn sum(a: T, b: T) -> T {
+        a + b
+    }
+}
